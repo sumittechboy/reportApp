@@ -23,6 +23,7 @@ body {
   background-color: var(--bg-main);
   color: var(--text-main);
   overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
 }
 
 h1,
@@ -56,6 +57,17 @@ h3,
   color: white;
   z-index: 100;
   overflow-y: auto;
+  transition: transform 0.3s ease;
+}
+
+.sidebar-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 10px;
 }
 
 .content {
@@ -184,6 +196,7 @@ h3,
   cursor: pointer;
   font-weight: 700;
   transition: 0.3s;
+  white-space: nowrap;
 }
 
 .primary-btn:hover {
@@ -246,8 +259,10 @@ th {
 
 /* Report Styles - Base (Common for Preview and Print) */
 .report-page {
-  height: 285mm;
-  width: 200mm;
+  height: auto;
+  min-height: 285mm;
+  width: auto;
+  max-width: 210mm;
   padding: 10mm;
   border: 4px double #000;
   margin: 0 auto;
@@ -311,7 +326,7 @@ th {
 
 .student-info-grid {
   display: grid;
-  grid-template-columns: 1.8fr 0.8fr 0.7fr 0.7fr 1.2fr;
+  grid-template-columns: 1.8fr 0.8fr 0.8fr 0.8fr 1.2fr;
   gap: 0;
   margin-bottom: 15px;
   border: 1px solid #000;
@@ -319,7 +334,7 @@ th {
 
 .info-item {
   border-right: 1px solid #000;
-  padding: 5px 10px;
+  padding: 5px 6px;
   display: flex;
   flex-direction: column;
 }
@@ -343,9 +358,10 @@ th {
 .content-grid {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 20px;
   flex: 1;
   overflow: visible;
+  margin-bottom: 20px;
 }
 
 .left-col {
@@ -387,21 +403,25 @@ th {
   box-sizing: border-box;
   width: 100%;
   height: auto;
+  flex: 1;
 }
 
 .signatures {
   display: flex;
   justify-content: space-between;
-  margin-top: 15px;
-  margin-bottom: 40px;
+  margin-top: 25px;
+  margin-bottom: 20px;
   padding: 0 30px;
+  flex: 0;
+  gap: 20px;
 }
 
 .sig-box {
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 140px;
+  width: 130px;
+  flex: 1;
 }
 
 .sig-line {
@@ -415,35 +435,297 @@ th {
 }
 
 /* Print Styles */
+
 @media print {
+  body {
+    background: #fff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #000 !important;
+    font-family: 'Times New Roman', serif !important;
+  }
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
   .no-print {
     display: none !important;
   }
-
   .print-only {
     display: block !important;
   }
-
-  body {
-    background: white !important;
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-
-  @page {
-    size: A4 portrait;
-    margin: 5mm;
-  }
-
   .report-page {
+    width: 100%;
+    max-width: 19cm;
+    min-height: 26.7cm;
+    margin: 0 auto;
+    border: 3px double #222;
+    box-shadow: none !important;
+    padding: 12mm 10mm 10mm 10mm;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    page-break-after: always;
+  }
+  .report-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #222;
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+  }
+  .header-logo {
+    width: 120px !important;
+    height: 120px !important;
+    object-fit: contain;
+    margin-right: 18px;
+  }
+  .school-info {
+    flex: 1;
+    text-align: center;
+  }
+  .school-info h1 {
+    font-size: 32px;
+    font-weight: 900;
+    text-transform: uppercase;
     margin: 0;
-    box-shadow: none;
-    border: 3px double #000;
+    letter-spacing: 0.5px;
+  }
+  .school-info .address {
+    font-size: 13px;
+    margin: 2px 0;
+  }
+  .school-info .report-name {
+    font-size: 16px;
+    font-weight: 800;
+    margin-top: 5px;
+    text-decoration: underline;
+    text-transform: uppercase;
+  }
+  .session-info {
+    font-size: 13px;
+    font-weight: bold;
+    text-align: right;
+    min-width: 120px;
+    padding-left: 10px;
+    padding-right: 10px;
+    white-space: nowrap;
+  }
+  .student-info-grid {
+    display: grid;
+    grid-template-columns: 2fr 0.7fr 0.7fr 0.7fr 1.2fr;
+    gap: 0;
+    margin-bottom: 15px;
+    border: 1px solid #222;
+    background: #fafafa;
+  }
+  .info-item {
+    border-right: 1px solid #222;
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    font-size: 13px;
+  }
+  .info-item:last-child {
+    border-right: none;
+  }
+  .info-item strong {
+    font-size: 10px;
+    text-transform: uppercase;
+    color: #333;
+    margin-bottom: 2px;
+  }
+  .info-item span {
+    font-weight: 800;
+    font-size: 14px;
+    word-break: break-word;
+  }
+  .marks-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 0;
+    font-size: 12px;
+    background: #fff;
+  }
+  .marks-table th,
+  .marks-table td {
+    border: 1px solid #222;
+    padding: 7px 8px;
+    text-align: center;
+    font-size: 12px;
+    background: #f5f5f5;
+    word-break: break-word;
+  }
+  .marks-table th {
+    background: #eaeaea !important;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+  .chart-wrapper {
+    border: 1px solid #222;
+    padding: 12px 10px 10px 10px;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    flex: 1 1 0;
+    margin-top: 18px;
+    background: #fff;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+  .chart-wrapper h4 {
+    margin: 0 0 12px 0 !important;
+    font-size: 15px !important;
+    padding-bottom: 6px !important;
+    border-bottom: 1px solid #bbb !important;
+    text-align: center;
+    font-weight: 800;
+    background: #fff;
+    min-height: 22px;
+  }
+  .chart-wrapper > div {
+    flex: 1;
+    width: 100%;
+    height: 180px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .signatures {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    margin-bottom: 18px;
+    padding: 0 40px;
+    gap: 30px;
+  }
+  .sig-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 140px;
+    flex: 1;
+  }
+  .sig-line {
+    border-top: 1px solid #222;
+    width: 100%;
+    text-align: center;
+    padding-top: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+}
+
+/* Print fixes: ensure chart displays with visible title and constrain to exact dimensions */
+@media print {
+  .report-page {
+    width: 20.5cm !important;
+    height: 28.5cm !important;
+    min-height: 28.5cm !important;
+    box-sizing: border-box;
+    overflow: hidden;
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
   }
 
-  .marks-table th {
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
+  .content-grid {
+    display: flex;
+    flex-direction: row;
+    gap: 10px !important;
+    flex: 1;
+    overflow: visible;
+    margin-bottom: 10px !important;
+    height: 100%;
+  }
+
+  .left-col {
+    flex: 0 0 auto;
+    width: auto;
+  }
+
+  .right-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 200px;
+    width: auto;
+    height: 100%;
+  }
+
+  /* Ensure chart wrapper fills available height and prevents overflow */
+  .chart-wrapper {
+    border: 1px solid #000;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    width: 100%;
+    min-height: 260px;
+    height: 100%;
+    max-height: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .chart-wrapper h4 {
+    margin: 0 0 16px 0 !important;
+    font-size: 15px !important;
+    padding-bottom: 10px !important;
+    border-bottom: 1px solid #bbb !important;
+    flex-shrink: 0;
+    text-align: center;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    background: #fff;
+    min-height: 24px;
+  }
+
+  .chart-wrapper > div {
+    flex: 1 1 0 !important;
+    width: 100% !important;
+    height: 80% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden !important;
+    box-sizing: border-box;
+  }
+
+  /* Chart y-axis tick styling for 0, 10, 20, ... if supported by chart library */
+  .chart-y-tick {
+    font-size: 12px;
+    font-family: 'Inter', 'Arial', sans-serif;
+    color: #222;
+    opacity: 0.9;
+  }
+
+  .chart-wrapper svg,
+  .chart-wrapper canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+    object-fit: contain;
+    box-sizing: border-box;
+  }
+
+  .marks-table {
+    table-layout: fixed;
+    width: 100%;
+    font-size: 12px;
+  }
+  .marks-table th,
+  .marks-table td {
+    white-space: normal;
+    overflow-wrap: break-word;
+    padding: 6px 6px !important;
+    font-size: 12px;
   }
 }
 
@@ -455,7 +737,8 @@ body.preview-mode .app-container {
 
 body.preview-mode #print-container {
   display: block;
-  width: 210mm;
+  width: 20.5cm;
+  height: 28.5cm;
   margin: 30px auto;
   background: #eee;
   padding: 20px;
@@ -480,4 +763,612 @@ body.printing #print-container {
   margin: 0;
   background: white;
   padding: 0;
+}
+
+/* ===== MOBILE RESPONSIVE STYLES ===== */
+
+/* Tablets and small screens */
+@media (max-width: 1024px) {
+  .content {
+    padding: 20px;
+    margin-left: 250px;
+    width: calc(100% - 250px);
+  }
+
+  .sidebar {
+    width: 250px;
+    padding: 20px 15px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .search-container input {
+    width: 250px;
+    font-size: 14px;
+  }
+
+  .report-header {
+    grid-template-columns: 120px 1fr 160px;
+  }
+
+  .session-info {
+    text-align: right;
+    font-size: 11px;
+    white-space: nowrap;
+    padding-right: 14px !important;
+    position: relative;
+    left: -12px;
+  }
+
+  .session-info p {
+    white-space: nowrap;
+    font-size: 11px;
+    text-align: right;
+    margin: 1px 0 !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-right: 14px !important;
+  }
+
+  .student-info-grid {
+    grid-template-columns: 2.0fr 0.6fr 0.5fr 0.5fr 1.0fr !important;
+    gap: 0 !important;
+  }
+
+  .header-logo {
+    width: 120px !important;
+    height: 120px !important;
+    object-fit: contain;
+    margin-left: -10px;
+  }
+  .sidebar-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 201;
+    background: var(--primary);
+    color: white;
+    border-radius: 6px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+  }
+
+  .sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 199;
+  }
+
+  .sidebar-overlay.active {
+    display: block;
+  }
+
+  .content {
+    padding: 130px 12px 20px 12px;
+    margin-left: 0;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
+
+  .app-container {
+    flex-direction: column;
+  }
+
+  .top-bar {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    margin: 0;
+    padding: 8px 10px;
+    border-radius: 0;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+    background: white;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    box-sizing: border-box;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .search-container {
+    flex: 1;
+    min-width: 150px;
+  }
+
+  .search-container input {
+    width: 100%;
+    padding: 8px;
+    font-size: 13px;
+    box-sizing: border-box;
+  }
+
+  .primary-btn {
+    width: calc(50% - 4px);
+    padding: 8px 10px;
+    font-size: 11px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .primary-btn:nth-of-type(3) {
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 15px;
+  }
+
+  .stats-card {
+    padding: 12px 15px;
+  }
+
+  .stats-value {
+    font-size: 22px;
+  }
+
+  .dashboard-stats h2 {
+    font-size: 18px;
+  }
+
+  /* Table responsiveness */
+  .table-container {
+    border-radius: 8px;
+    overflow-x: auto;
+    margin-top: 10px;
+  }
+
+  table {
+    min-width: 500px;
+  }
+
+  th, td {
+    padding: 10px 8px;
+    font-size: 12px;
+  }
+
+  /* Report responsiveness */
+  .report-page {
+    height: auto;
+    min-height: 100vh;
+    width: 100%;
+    padding: 12mm;
+    margin: 8px auto;
+    border: 2px double #000;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+  }
+
+  .report-header {
+    grid-template-columns: 60px 1fr 80px;
+    gap: 10px;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+  }
+
+  .header-logo {
+    width: 60px;
+    height: 60px;
+  }
+
+  .school-info h1 {
+    font-size: 18px;
+    letter-spacing: 0;
+  }
+
+  .school-info .address {
+    font-size: 10px;
+  }
+
+  .school-info .report-name {
+    font-size: 12px;
+  }
+
+  .session-info {
+    font-size: 10px;
+  }
+
+  .student-info-grid {
+    grid-template-columns: 1fr 0.7fr 0.6fr 0.6fr;
+    gap: 0;
+    font-size: 11px;
+  }
+
+  .info-item strong {
+    font-size: 8px;
+  }
+
+  .info-item span {
+    font-size: 12px;
+  }
+
+  .content-grid {
+    flex-direction: column;
+    gap: 15px;
+    flex: 1;
+    margin-bottom: 15px;
+  }
+
+  .left-col {
+    flex-shrink: 0;
+  }
+
+  .right-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 200px;
+    justify-content: flex-start;
+  }
+
+  .marks-table th,
+  .marks-table td {
+    padding: 4px 6px;
+    font-size: 11px;
+  }
+
+  .chart-wrapper {
+    padding: 8px;
+    min-height: 200px;
+    border: 1px solid #000;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    box-sizing: border-box;
+  }
+
+  .chart-wrapper h4 {
+  border: 1px solid #000;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  flex: 1;
+  overflow: hidden;
+    margin-bottom: 15px;
+
+/* Ensure embedded chart doesn't overflow its border at any size and fills available height in print */
+.chart-wrapper > div {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 220px !important;
+  min-height: 180px !important;
+  max-height: 100% !important;
+  overflow: hidden !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.chart-wrapper svg,
+.chart-wrapper canvas {
+  max-width: 100% !important;
+  height: 100% !important;
+  min-height: 180px !important;
+  display: block;
+}
+    padding: 0 8px;
+    flex: 0;
+    gap: 8px;
+  }
+
+  .sig-box {
+    width: 80px;
+    flex: 1;
+  }
+
+  .sig-line {
+    font-size: 9px;
+    padding-top: 3px;
+  }
+
+  /* Input styling for mobile */
+  .input-group input {
+    font-size: 16px;
+    padding: 10px;
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  .sidebar {
+    width: 100%;
+  }
+
+  .sidebar-toggle {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+
+  .content {
+    padding: 120px 8px 15px 8px;
+  }
+
+  .top-bar {
+    top: 50px;
+    padding: 8px;
+    flex-direction: column;
+  }
+
+  .search-container {
+    width: 100%;
+  }
+
+  .primary-btn {
+    width: 100%;
+    margin-right: 0;
+    padding: 8px;
+    font-size: 11px;
+  }
+
+  .primary-btn:nth-of-type(3) {
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  .logo {
+    margin-bottom: 15px;
+  }
+
+  .logo img {
+    width: 50px;
+    height: 50px;
+  }
+
+  .logo-text {
+    font-size: 14px;
+  }
+
+  .nav-links li {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .upload-btn {
+    padding: 8px;
+    font-size: 11px;
+  }
+
+  .stats-value {
+    font-size: 18px;
+  }
+
+  .stats-card {
+    padding: 10px 12px;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .search-container input {
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .primary-btn {
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  /* Shrink report for very small screens */
+  .report-page {
+    padding: 10mm;
+    margin: 5px;
+    height: auto;
+  }
+
+  .report-header {
+    grid-template-columns: 50px 1fr;
+    gap: 8px;
+  }
+
+  .header-logo {
+    width: 50px;
+    height: 50px;
+    grid-column: 1;
+    grid-row: 1 / 3;
+  }
+
+  .school-info h1 {
+    font-size: 16px;
+  }
+
+  .school-info .report-name {
+    font-size: 11px;
+  }
+
+  .session-info {
+    display: none;
+  }
+
+  .student-info-grid {
+    grid-template-columns: 1fr 0.6fr;
+    font-size: 10px;
+  }
+
+  .info-item strong {
+    font-size: 7px;
+  }
+
+  .info-item span {
+    font-size: 11px;
+  }
+
+  .marks-table th,
+  .marks-table td {
+    padding: 3px 4px;
+    font-size: 10px;
+  }
+
+  .signatures {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+    margin-bottom: 10px;
+    padding: 0 5px;
+  }
+
+  .sig-box {
+    width: 100%;
+  }
+
+  .sig-line {
+    font-size: 8px;
+  }
+
+  th, td {
+    padding: 8px 5px;
+    font-size: 11px;
+  }
+}
+
+/* Mobile print styles */
+@media print and (max-width: 768px) {
+  body,
+  html {
+    margin: 0;
+    padding: 0;
+  }
+
+  .sidebar,
+  .sidebar-toggle,
+  .sidebar-overlay,
+  .top-bar,
+  .no-print {
+    display: none !important;
+  }
+
+  .content {
+    margin-left: 0;
+    width: 100%;
+    padding: 0;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 5mm;
+  }
+
+  .report-page {
+    margin: 0;
+    padding: 10mm;
+    width: 100%;
+    height: auto;
+    page-break-inside: avoid;
+  }
+}
+
+/* Landscape mode */
+@media (max-height: 500px) and (orientation: landscape) {
+
+/* --- Print / Fit tweaks --- */
+/* Ensure long student names and other fields wrap instead of overflowing */
+.student-info-grid .info-item span,
+.student-info-grid .info-item strong {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  white-space: normal;
+}
+
+/* Force table cells to wrap and avoid horizontal overflow when printing */
+.marks-table {
+  table-layout: fixed;
+}
+.marks-table th,
+.marks-table td {
+  word-break: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+
+/* Make sure report respects page box and doesn't exceed printable width */
+.report-page {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Add horizontal breathing room for signature area so signatures don't touch edges */
+.signatures {
+  padding-left: 15mm;
+  padding-right: 15mm;
+  gap: 20px;
+  justify-content: space-between;
+}
+.sig-box {
+  min-width: 100px;
+  max-width: 240px;
+  text-align: center;
+}
+
+/* Print-specific tweaks: keep extra side spacing for signatures on printed page */
+@media print {
+  .report-page {
+    padding: 10mm;
+  }
+  .signatures {
+    padding-left: 15mm;
+    padding-right: 15mm;
+  }
+  .sig-box {
+    min-width: 100px;
+    max-width: none;
+    flex: 1;
+  }
+  /* Ensure student-info grid keeps its column proportions when printing */
+  .student-info-grid {
+    grid-template-columns: 1.8fr 0.8fr 0.7fr 0.7fr 1.2fr;
+  }
+}
+
+/* Mobile print minor adjustments */
+@media print and (max-width: 768px) {
+  .student-info-grid {
+    grid-template-columns: 1fr 0.7fr 0.6fr 0.6fr;
+  }
+  .signatures {
+    padding-left: 10mm;
+    padding-right: 10mm;
+  }
+}
+
+  .sidebar {
+    height: 100vh;
+    overflow-y: auto;
+  }
+
+  .content {
+    max-height: 100vh;
+    overflow-y: auto;
+  }
+
+  .report-page {
+    height: auto;
+  }
 }
